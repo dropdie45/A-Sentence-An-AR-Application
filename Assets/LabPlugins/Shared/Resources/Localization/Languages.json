@@ -1,0 +1,482 @@
+{
+  "zh": {
+    "entries": [
+      {
+        "value": "欢迎",
+        "key": "welcome"
+      },
+      {
+        "value": "开始",
+        "key": "start"
+      },
+      {
+        "value": "登录",
+        "key": "login"
+      },
+      {
+        "value": "请输入用户名",
+        "key": "usernamehint"
+      },
+      {
+        "value": "请输入密码",
+        "key": "passwordhint"
+      },
+      {
+        "value": "验证登录系统",
+        "key": "logintitle"
+      },
+      {
+        "value": "来说点什么吧",
+        "key": "inputhint"
+      },
+      {
+        "value": "发送",
+        "key": "send"
+      },
+      {
+        "value": "你好！",
+        "key": "hello"
+      },
+      {
+        "value": "退出",
+        "key": "logout"
+      },
+      {
+        "value": "账号登录",
+        "key": "account_login"
+      },
+      {
+        "value": "游客登录",
+        "key": "guest_login"
+      },
+      {
+        "value": "输入账号",
+        "key": "account_hint"
+      },
+      {
+        "value": "输入密码",
+        "key": "password_hint"
+      },
+      {
+        "value": "请输入",
+        "key": "please"
+      },
+      {
+        "value": "孔1",
+        "key": "ui_hole_prefix1"
+      },
+      {
+        "value": "孔2",
+        "key": "ui_hole_prefix2"
+      },
+      {
+        "value": "孔3",
+        "key": "ui_hole_prefix3"
+      },
+      {
+        "value": "语言：简体中文 ↻",
+        "key": "language_switch"
+      },
+      {
+        "value": "火山大模型请求失败：",
+        "key": "chat_failed"
+      },
+      {
+        "value": "正在识别，请说话…",
+        "key": "asr_recording"
+      },
+      {
+        "value": "未识别到有效语音，请重试",
+        "key": "asr_empty"
+      },
+      {
+        "value": "正在获取语音密钥，请稍后重新按住录音",
+        "key": "asr_loading"
+      },
+      {
+        "value": "请允许麦克风权限后重新按住录音",
+        "key": "asr_permission"
+      },
+      {
+        "value": "未检测到麦克风",
+        "key": "asr_no_device"
+      },
+      {
+        "value": "麦克风启动失败",
+        "key": "asr_start_failed"
+      },
+      {
+        "value": "麦克风启动失败，请检查设备与权限",
+        "key": "asr_device_failed"
+      },
+      {
+        "value": "麦克风返回了无效采样格式",
+        "key": "asr_format_failed"
+      },
+      {
+        "value": "正在连接豆包语音识别…",
+        "key": "asr_connecting"
+      },
+      {
+        "value": "正在生成最终识别结果…",
+        "key": "asr_finalizing"
+      },
+      {
+        "value": "正在收录句尾…",
+        "key": "asr_tail"
+      },
+      {
+        "value": "录音过短，请按住按钮说完一句话",
+        "key": "asr_short"
+      },
+      {
+        "value": "未检测到有效声音，请检查麦克风后重试",
+        "key": "asr_silent"
+      },
+      {
+        "value": "语音识别结果等待超时，请重试",
+        "key": "asr_timeout"
+      },
+      {
+        "value": "AI 正在回复，请等待本轮完成后录音",
+        "key": "chat_busy"
+      },
+      {
+        "value": "语音识别失败：",
+        "key": "asr_failed"
+      },
+      {
+        "value": "录音读取失败，请检查麦克风后重试",
+        "key": "asr_capture_failed"
+      },
+      {
+        "value": "正在翻译…",
+        "key": "translation_loading"
+      },
+      {
+        "value": "翻译失败，已保留上一版回复；重新切换语言可重试。",
+        "key": "translation_failed"
+      }
+    ]
+  },
+  "en": {
+    "entries": [
+      {
+        "value": "Welcome",
+        "key": "welcome"
+      },
+      {
+        "value": "Start",
+        "key": "start"
+      },
+      {
+        "value": "Login",
+        "key": "login"
+      },
+      {
+        "value": "Enter your username",
+        "key": "usernamehint"
+      },
+      {
+        "value": "Enter your password",
+        "key": "passwordhint"
+      },
+      {
+        "value": "Account login",
+        "key": "logintitle"
+      },
+      {
+        "value": "Say something",
+        "key": "inputhint"
+      },
+      {
+        "value": "Send",
+        "key": "send"
+      },
+      {
+        "value": "Hello!",
+        "key": "hello"
+      },
+      {
+        "value": "Logout",
+        "key": "logout"
+      },
+      {
+        "value": "Account login",
+        "key": "account_login"
+      },
+      {
+        "value": "Guest login",
+        "key": "guest_login"
+      },
+      {
+        "value": "Enter your account",
+        "key": "account_hint"
+      },
+      {
+        "value": "Enter your password",
+        "key": "password_hint"
+      },
+      {
+        "value": "Enter a message",
+        "key": "please"
+      },
+      {
+        "value": "Confucius 1",
+        "key": "ui_hole_prefix1"
+      },
+      {
+        "value": "Confucius 2",
+        "key": "ui_hole_prefix2"
+      },
+      {
+        "value": "Confucius 3",
+        "key": "ui_hole_prefix3"
+      },
+      {
+        "value": "Language: English ↻",
+        "key": "language_switch"
+      },
+      {
+        "value": "Chat request failed: ",
+        "key": "chat_failed"
+      },
+      {
+        "value": "Listening, please speak…",
+        "key": "asr_recording"
+      },
+      {
+        "value": "No speech recognized. Please retry.",
+        "key": "asr_empty"
+      },
+      {
+        "value": "Loading speech settings. Hold to record again shortly.",
+        "key": "asr_loading"
+      },
+      {
+        "value": "Allow microphone access, then hold to record again.",
+        "key": "asr_permission"
+      },
+      {
+        "value": "No microphone detected.",
+        "key": "asr_no_device"
+      },
+      {
+        "value": "Unable to start the microphone.",
+        "key": "asr_start_failed"
+      },
+      {
+        "value": "Unable to start the microphone. Check the device and permission.",
+        "key": "asr_device_failed"
+      },
+      {
+        "value": "The microphone returned an invalid audio format.",
+        "key": "asr_format_failed"
+      },
+      {
+        "value": "Connecting to speech recognition…",
+        "key": "asr_connecting"
+      },
+      {
+        "value": "Waiting for final transcript…",
+        "key": "asr_finalizing"
+      },
+      {
+        "value": "Capturing the end of your sentence…",
+        "key": "asr_tail"
+      },
+      {
+        "value": "Recording too short. Hold the button and say a sentence.",
+        "key": "asr_short"
+      },
+      {
+        "value": "No audible input detected. Check the microphone and retry.",
+        "key": "asr_silent"
+      },
+      {
+        "value": "Speech recognition timed out. Please retry.",
+        "key": "asr_timeout"
+      },
+      {
+        "value": "AI is replying. Wait before recording again.",
+        "key": "chat_busy"
+      },
+      {
+        "value": "Speech recognition failed: ",
+        "key": "asr_failed"
+      },
+      {
+        "value": "Unable to read microphone audio. Check the microphone and retry.",
+        "key": "asr_capture_failed"
+      },
+      {
+        "value": "Translating…",
+        "key": "translation_loading"
+      },
+      {
+        "value": "Translation failed. The previous reply is retained; switch language again to retry.",
+        "key": "translation_failed"
+      }
+    ]
+  },
+  "zt": {
+    "entries": [
+      {
+        "value": "歡迎",
+        "key": "welcome"
+      },
+      {
+        "value": "開始",
+        "key": "start"
+      },
+      {
+        "value": "登入",
+        "key": "login"
+      },
+      {
+        "value": "請輸入使用者名稱",
+        "key": "usernamehint"
+      },
+      {
+        "value": "請輸入密碼",
+        "key": "passwordhint"
+      },
+      {
+        "value": "驗證登入系統",
+        "key": "logintitle"
+      },
+      {
+        "value": "來說點什麼吧",
+        "key": "inputhint"
+      },
+      {
+        "value": "傳送",
+        "key": "send"
+      },
+      {
+        "value": "你好！",
+        "key": "hello"
+      },
+      {
+        "value": "登出",
+        "key": "logout"
+      },
+      {
+        "value": "帳號登入",
+        "key": "account_login"
+      },
+      {
+        "value": "訪客登入",
+        "key": "guest_login"
+      },
+      {
+        "value": "輸入帳號",
+        "key": "account_hint"
+      },
+      {
+        "value": "輸入密碼",
+        "key": "password_hint"
+      },
+      {
+        "value": "請輸入",
+        "key": "please"
+      },
+      {
+        "value": "孔1",
+        "key": "ui_hole_prefix1"
+      },
+      {
+        "value": "孔2",
+        "key": "ui_hole_prefix2"
+      },
+      {
+        "value": "孔3",
+        "key": "ui_hole_prefix3"
+      },
+      {
+        "value": "語言：繁體中文 ↻",
+        "key": "language_switch"
+      },
+      {
+        "value": "火山大模型請求失敗：",
+        "key": "chat_failed"
+      },
+      {
+        "value": "正在辨識，請說話…",
+        "key": "asr_recording"
+      },
+      {
+        "value": "未辨識到有效語音，請重試",
+        "key": "asr_empty"
+      },
+      {
+        "value": "正在取得語音金鑰，請稍後重新按住錄音",
+        "key": "asr_loading"
+      },
+      {
+        "value": "請允許麥克風權限後重新按住錄音",
+        "key": "asr_permission"
+      },
+      {
+        "value": "未偵測到麥克風",
+        "key": "asr_no_device"
+      },
+      {
+        "value": "麥克風啟動失敗",
+        "key": "asr_start_failed"
+      },
+      {
+        "value": "麥克風啟動失敗，請檢查裝置與權限",
+        "key": "asr_device_failed"
+      },
+      {
+        "value": "麥克風傳回了無效取樣格式",
+        "key": "asr_format_failed"
+      },
+      {
+        "value": "正在連線豆包語音辨識…",
+        "key": "asr_connecting"
+      },
+      {
+        "value": "正在產生最終辨識結果…",
+        "key": "asr_finalizing"
+      },
+      {
+        "value": "正在收錄句尾…",
+        "key": "asr_tail"
+      },
+      {
+        "value": "錄音過短，請按住按鈕說完一句話",
+        "key": "asr_short"
+      },
+      {
+        "value": "未偵測到有效聲音，請檢查麥克風後重試",
+        "key": "asr_silent"
+      },
+      {
+        "value": "語音辨識結果等待逾時，請重試",
+        "key": "asr_timeout"
+      },
+      {
+        "value": "AI 正在回覆，請等待本輪完成後錄音",
+        "key": "chat_busy"
+      },
+      {
+        "value": "語音辨識失敗：",
+        "key": "asr_failed"
+      },
+      {
+        "value": "錄音讀取失敗，請檢查麥克風後重試",
+        "key": "asr_capture_failed"
+      },
+      {
+        "value": "正在翻譯…",
+        "key": "translation_loading"
+      },
+      {
+        "value": "翻譯失敗，已保留上一版回覆；重新切換語言可重試。",
+        "key": "translation_failed"
+      }
+    ]
+  }
+}

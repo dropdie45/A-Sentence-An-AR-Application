@@ -1,0 +1,1310 @@
+{
+  "en": {
+    "entries": [
+      {
+        "key": "start_light_color",
+        "value": "Light and Color"
+      },
+      {
+        "key": "start_primary_colors",
+        "value": "Primary Colors of Light"
+      },
+      {
+        "key": "start_rainbow_around",
+        "value": "Rainbow Around You"
+      },
+      {
+        "key": "start_light_art",
+        "value": "Light and Shadow Art"
+      },
+      {
+        "key": "find_rainbow",
+        "value": "Find a Rainbow"
+      },
+      {
+        "key": "explore_rainbow",
+        "value": "Explore Rainbows"
+      },
+      {
+        "key": "btn_cloud",
+        "value": "Clouds"
+      },
+      {
+        "key": "btn_rain",
+        "value": "Rain"
+      },
+      {
+        "key": "btn_see_rainbow",
+        "value": "See the Rainbow"
+      },
+      {
+        "key": "btn_again",
+        "value": "Try Again"
+      },
+      {
+        "key": "color_red",
+        "value": "Red"
+      },
+      {
+        "key": "color_green",
+        "value": "Green"
+      },
+      {
+        "key": "color_blue",
+        "value": "Blue"
+      },
+      {
+        "key": "color_yellow",
+        "value": "Yellow"
+      },
+      {
+        "key": "color_cyan",
+        "value": "Cyan"
+      },
+      {
+        "key": "color_magenta",
+        "value": "Magenta"
+      },
+      {
+        "key": "lamp_white",
+        "value": "White Light"
+      },
+      {
+        "key": "lamp_white_nl",
+        "value": "White Light\n"
+      },
+      {
+        "key": "lamp_off",
+        "value": "Lights Off"
+      },
+      {
+        "key": "lamp_red",
+        "value": "Red Light"
+      },
+      {
+        "key": "lamp_green",
+        "value": "Green Light"
+      },
+      {
+        "key": "lamp_blue",
+        "value": "Blue Light"
+      },
+      {
+        "key": "practice_title",
+        "value": "Practice"
+      },
+      {
+        "key": "question_1",
+        "value": "Question 1"
+      },
+      {
+        "key": "question_2",
+        "value": "Question 2"
+      },
+      {
+        "key": "question_3",
+        "value": "Question 3"
+      },
+      {
+        "key": "learning_tips",
+        "value": "Learning Tips"
+      },
+      {
+        "key": "hint_mix_lights",
+        "value": "Tap the red, green and blue buttons and use + / - to change brightness. Drag the three lights and watch what happens when they mix. What do you notice?"
+      },
+      {
+        "key": "hint_drag_lights",
+        "value": "Tap the red, green and blue buttons,\nthen drag the lights to try."
+      },
+      {
+        "key": "btn_submit",
+        "value": "Submit"
+      },
+      {
+        "key": "btn_back_explore",
+        "value": "Back to Explore"
+      },
+      {
+        "key": "answer_correct",
+        "value": "Well done! That is correct!"
+      },
+      {
+        "key": "answer_wrong",
+        "value": "Not quite. Check the tips and try again."
+      },
+      {
+        "key": "try_again",
+        "value": "Try again!"
+      },
+      {
+        "key": "q1_dress",
+        "value": "1. Which two lights together make the girl wear a yellow dress?"
+      },
+      {
+        "key": "q2_dress",
+        "value": "2. Which two lights together make the girl wear a magenta dress?"
+      },
+      {
+        "key": "q3_dress",
+        "value": "3. Which two lights together make the girl wear a cyan dress?"
+      },
+      {
+        "key": "rainbow_secret",
+        "value": "Secrets of Rainbows"
+      },
+      {
+        "key": "developers",
+        "value": "Developers: Yang Yang, Liu Enrui"
+      },
+      {
+        "key": "copyright_bnu",
+        "value": "Copyright © Beijing Normal University VR/AR+ Education Lab\r\nCopyright©2016-2018 VR/AR+Education Lab All Right Reserved\r\nhttp://ar.bnu.edu.cn\r\nE-Mail:ar@bnu.edu.cn"
+      },
+      {
+        "key": "sample_watermark",
+        "value": "VR/AR+ Education Lab Sample"
+      },
+      {
+        "key": "scan_place_hint",
+        "value": "Slowly scan the ground, then tap to place when the grid appears"
+      },
+      {
+        "key": "screenshot_fail",
+        "value": "Screenshot failed"
+      },
+      {
+        "key": "screenshot_saved",
+        "value": "Saved"
+      },
+      {
+        "key": "screenshot_saved_album",
+        "value": "Saved to album"
+      },
+      {
+        "key": "screenshot_saved_no_album",
+        "value": "Saved, but not added to album"
+      },
+      {
+        "key": "screenshot_saved_path",
+        "value": "Saved: {0}"
+      },
+      {
+        "key": "anti_status",
+        "value": "Activation status"
+      },
+      {
+        "key": "anti_enter_serial",
+        "value": "Please enter your serial number:"
+      },
+      {
+        "key": "anti_notice",
+        "value": "Notice"
+      },
+      {
+        "key": "anti_deadline",
+        "value": "Expiry time"
+      },
+      {
+        "key": "anti_back_scene",
+        "value": "Back to scene"
+      },
+      {
+        "key": "anti_page",
+        "value": "Activation"
+      },
+      {
+        "key": "anti_verify",
+        "value": "Verify"
+      },
+      {
+        "key": "anti_start",
+        "value": "Start"
+      },
+      {
+        "key": "anti_title",
+        "value": "AR Anti-Piracy"
+      },
+      {
+        "key": "anti_cancel",
+        "value": "Cancel"
+      },
+      {
+        "key": "anti_serial_error",
+        "value": "Invalid serial number"
+      },
+      {
+        "key": "anti_input_serial",
+        "value": "Please enter a serial number"
+      },
+      {
+        "key": "anti_not_activated",
+        "value": "Status: not activated"
+      },
+      {
+        "key": "anti_activated",
+        "value": "Activated"
+      },
+      {
+        "key": "anti_status_line",
+        "value": "Status: {0}\nActivated: {1}\nExpires: {2}"
+      },
+      {
+        "key": "anti_need_network",
+        "value": "Please connect to the internet"
+      },
+      {
+        "key": "anti_time_expired",
+        "value": "Current time: {0} is outside the valid period. Expired."
+      },
+      {
+        "key": "anti_time_valid",
+        "value": "Current time: {0} is within the valid period."
+      },
+      {
+        "key": "anti_serial_missing",
+        "value": "Serial number not found"
+      },
+      {
+        "key": "anti_serial_expired",
+        "value": "Serial number expired"
+      },
+      {
+        "key": "anti_serial_full",
+        "value": "Activation limit reached"
+      },
+      {
+        "key": "anti_remind_soon",
+        "value": "Your license ({0}*) will expire soon.\nExpiry: "
+      },
+      {
+        "key": "anti_remind_expired",
+        "value": "Your license ({0}*) has expired.\nExpiry: "
+      },
+      {
+        "key": "contact_email",
+        "value": "Please contact ar@bnu.edu.cn"
+      },
+      {
+        "key": "about_expire",
+        "value": "Expires: {0}\nSerial prefix: {1}\nVersion: {2}"
+      },
+      {
+        "key": "about_activate",
+        "value": "Activation"
+      },
+      {
+        "key": "find_when_rainbow",
+        "value": "When during the day can you see a rainbow?"
+      },
+      {
+        "key": "equinox_local_time",
+        "value": "Equinox\nLocal time"
+      },
+      {
+        "key": "city_label",
+        "value": "City"
+      },
+      {
+        "key": "dialog_retry",
+        "value": "Retry"
+      },
+      {
+        "key": "dialog_end",
+        "value": "End"
+      },
+      {
+        "key": "boss_win",
+        "value": "You defeated the BOSS!\n"
+      },
+      {
+        "key": "change_outfit",
+        "value": "Change outfit"
+      },
+      {
+        "key": "hint_outfit",
+        "value": "Tap Change outfit and Lights Off. Watch the white and black dresses. What do you notice?"
+      },
+      {
+        "key": "ai_response_instruction",
+        "value": "Please answer in English."
+      },
+      {
+        "key": "q4_balloon",
+        "value": "How does light color affect balloon bursting?"
+      },
+      {
+        "key": "hint_balloon",
+        "value": "Predict first, then investigate!\n\n1. Move the tablet to aim with the center reticle.\n2. Select red, green or blue, then tap Shoot.\nEach pulse lasts 1 second. Keep aiming; repeat as needed.\n\nCompare A: Use one light color on different balloons.\nCompare B: Try each light color on the same balloon color.\nTap Reset before changing conditions for a fair comparison.\n\nRecord: Did it burst? How many pulses did it take?\nHow do black, white and colored balloons differ?\n\nSimplified model: equal power and equal pulse duration."
+      },
+      {
+        "key": "crr_scan_hint",
+        "value": "Scan a flat surface"
+      },
+      {
+        "key": "crr_scan_hint_full",
+        "value": "Move slowly to scan a flat surface, then tap to place"
+      },
+      {
+        "key": "crr_android_only",
+        "value": "Please run on an Android device supporting Huawei AR Engine"
+      },
+      {
+        "key": "crr_ar_unsupported",
+        "value": "This device does not support Huawei AR Engine"
+      },
+      {
+        "key": "crr_ar_install",
+        "value": "Please install Huawei AR Engine and return to the experiment"
+      },
+      {
+        "key": "crr_camera_permission",
+        "value": "Please grant camera permission and reload the experiment"
+      },
+      {
+        "key": "crr_ar_failed",
+        "value": "AR initialization or tracking failed. Check AR services and camera permission, then reload."
+      },
+      {
+        "key": "crr_scene_h2o2",
+        "value": "H2O2 Decomposition"
+      },
+      {
+        "key": "crr_scene_rate",
+        "value": "Reaction Rate"
+      },
+      {
+        "key": "crr_temp_up",
+        "value": "Heat"
+      },
+      {
+        "key": "crr_temp_down",
+        "value": "Cool"
+      },
+      {
+        "key": "crr_conc_up",
+        "value": "Increase Conc."
+      },
+      {
+        "key": "crr_conc_down",
+        "value": "Decrease Conc."
+      },
+      {
+        "key": "crr_concentrate",
+        "value": "Concentrate"
+      },
+      {
+        "key": "crr_dilute",
+        "value": "Dilute"
+      },
+      {
+        "key": "crr_catalyst",
+        "value": "Catalyst"
+      },
+      {
+        "key": "crr_none",
+        "value": "None"
+      },
+      {
+        "key": "crr_added",
+        "value": "Added"
+      },
+      {
+        "key": "crr_no_catalyst",
+        "value": "No Catalyst"
+      },
+      {
+        "key": "crr_h2o2_ctrl_label",
+        "value": "Control\n25% / 25°C / No Catalyst"
+      },
+      {
+        "key": "crr_h2o2_exp_label_default",
+        "value": "Experiment\n25% / 25°C / No Catalyst"
+      },
+      {
+        "key": "crr_h2o2_exp_label",
+        "value": "Experiment\n{0}% / {1}°C / {2}"
+      },
+      {
+        "key": "crr_h2o2_status",
+        "value": "Temp  {0}°C\nConc  {1}%\nCatalyst  {2}\nBubbles  {3}/s"
+      },
+      {
+        "key": "crr_rate_status",
+        "value": "Rel. Temp  {0}\nH2 / O2  {1} / {2}\nCatalyst  {3}\nEffective  {4} / {5}"
+      }
+    ]
+  },
+  "zh": {
+    "entries": [
+      {
+        "key": "start_light_color",
+        "value": "光与颜色"
+      },
+      {
+        "key": "start_primary_colors",
+        "value": "光的三原色"
+      },
+      {
+        "key": "start_rainbow_around",
+        "value": "彩虹在身边"
+      },
+      {
+        "key": "start_light_art",
+        "value": "光影艺术"
+      },
+      {
+        "key": "find_rainbow",
+        "value": "发现彩虹"
+      },
+      {
+        "key": "explore_rainbow",
+        "value": "探索彩虹"
+      },
+      {
+        "key": "btn_cloud",
+        "value": "乌云"
+      },
+      {
+        "key": "btn_rain",
+        "value": "下雨"
+      },
+      {
+        "key": "btn_see_rainbow",
+        "value": "去看彩虹"
+      },
+      {
+        "key": "btn_again",
+        "value": "再来一次"
+      },
+      {
+        "key": "color_red",
+        "value": "红色"
+      },
+      {
+        "key": "color_green",
+        "value": "绿色"
+      },
+      {
+        "key": "color_blue",
+        "value": "蓝色"
+      },
+      {
+        "key": "color_yellow",
+        "value": "黄色"
+      },
+      {
+        "key": "color_cyan",
+        "value": "青色"
+      },
+      {
+        "key": "color_magenta",
+        "value": "紫色（品红）"
+      },
+      {
+        "key": "lamp_white",
+        "value": "白灯"
+      },
+      {
+        "key": "lamp_white_nl",
+        "value": "白灯\n"
+      },
+      {
+        "key": "lamp_off",
+        "value": "关灯"
+      },
+      {
+        "key": "lamp_red",
+        "value": "红灯"
+      },
+      {
+        "key": "lamp_green",
+        "value": "绿灯"
+      },
+      {
+        "key": "lamp_blue",
+        "value": "蓝灯"
+      },
+      {
+        "key": "practice_title",
+        "value": "小练习"
+      },
+      {
+        "key": "question_1",
+        "value": "题目1"
+      },
+      {
+        "key": "question_2",
+        "value": "题目2"
+      },
+      {
+        "key": "question_3",
+        "value": "题目3"
+      },
+      {
+        "key": "learning_tips",
+        "value": "学习提示"
+      },
+      {
+        "key": "hint_mix_lights",
+        "value": "点击红绿蓝三个按钮以及“+”“-”控制光的强弱，用手拖动三个色光，观察不同光混合后的结果，你有什么发现？"
+      },
+      {
+        "key": "hint_drag_lights",
+        "value": "点击红绿蓝按钮，用手拖动色光\n试试看"
+      },
+      {
+        "key": "btn_submit",
+        "value": "提交"
+      },
+      {
+        "key": "btn_back_explore",
+        "value": "返回探索"
+      },
+      {
+        "key": "answer_correct",
+        "value": "恭喜你！回答正确！"
+      },
+      {
+        "key": "answer_wrong",
+        "value": "回答错误..观看学习提示再试试~"
+      },
+      {
+        "key": "try_again",
+        "value": "Try again！"
+      },
+      {
+        "key": "q1_dress",
+        "value": "1.哪两个光组合可以让女孩穿上黄色裙子？"
+      },
+      {
+        "key": "q2_dress",
+        "value": "2.哪两个光组合可以让女孩穿上紫色（品红）裙子？"
+      },
+      {
+        "key": "q3_dress",
+        "value": "3.哪两个光组合可以让女孩穿上青色裙子？"
+      },
+      {
+        "key": "rainbow_secret",
+        "value": "彩虹的秘密"
+      },
+      {
+        "key": "developers",
+        "value": "开发者：杨阳、刘恩睿"
+      },
+      {
+        "key": "copyright_bnu",
+        "value": "北京师范大学VR/AR+教育实验室版权所有\r\nCopyright©2016-2018 VR/AR+Education Lab All Right Reserved\r\nhttp://ar.bnu.edu.cn\r\nE-Mail:ar@bnu.edu.cn"
+      },
+      {
+        "key": "sample_watermark",
+        "value": "VR/AR+教育实验室样品"
+      },
+      {
+        "key": "scan_place_hint",
+        "value": "请缓慢扫描地面，出现网格后点击放置"
+      },
+      {
+        "key": "screenshot_fail",
+        "value": "截图失败"
+      },
+      {
+        "key": "screenshot_saved",
+        "value": "已保存"
+      },
+      {
+        "key": "screenshot_saved_album",
+        "value": "已保存到相册"
+      },
+      {
+        "key": "screenshot_saved_no_album",
+        "value": "已保存，相册未写入"
+      },
+      {
+        "key": "screenshot_saved_path",
+        "value": "已保存: {0}"
+      },
+      {
+        "key": "anti_status",
+        "value": "当前状态是否激活"
+      },
+      {
+        "key": "anti_enter_serial",
+        "value": "请输入您的序列号："
+      },
+      {
+        "key": "anti_notice",
+        "value": "注意"
+      },
+      {
+        "key": "anti_deadline",
+        "value": "截止时间"
+      },
+      {
+        "key": "anti_back_scene",
+        "value": "返回场景"
+      },
+      {
+        "key": "anti_page",
+        "value": "激活页面"
+      },
+      {
+        "key": "anti_verify",
+        "value": "验证"
+      },
+      {
+        "key": "anti_start",
+        "value": "开始使用"
+      },
+      {
+        "key": "anti_title",
+        "value": "AR 防 伪 系 统"
+      },
+      {
+        "key": "anti_cancel",
+        "value": "取消"
+      },
+      {
+        "key": "anti_serial_error",
+        "value": "序列号错误"
+      },
+      {
+        "key": "anti_input_serial",
+        "value": "请输入序列号"
+      },
+      {
+        "key": "anti_not_activated",
+        "value": "当前激活状态：未激活"
+      },
+      {
+        "key": "anti_activated",
+        "value": "已激活"
+      },
+      {
+        "key": "anti_status_line",
+        "value": "当前激活状态：{0}\n激活时间：{1}\n到期时间：{2}"
+      },
+      {
+        "key": "anti_need_network",
+        "value": "请连接网络"
+      },
+      {
+        "key": "anti_time_expired",
+        "value": "当前时间：{0}不在有效期内，已过期"
+      },
+      {
+        "key": "anti_time_valid",
+        "value": "当前时间：{0}在有效期内，可以使用"
+      },
+      {
+        "key": "anti_serial_missing",
+        "value": "序列号不存在"
+      },
+      {
+        "key": "anti_serial_expired",
+        "value": "序列号已过期"
+      },
+      {
+        "key": "anti_serial_full",
+        "value": "序列号激活次数已满"
+      },
+      {
+        "key": "anti_remind_soon",
+        "value": "提醒您软件使用码({0}*)即将到期，到期时间:\n"
+      },
+      {
+        "key": "anti_remind_expired",
+        "value": "提醒您软件使用码({0}*)已经到期，到期时间:\n"
+      },
+      {
+        "key": "contact_email",
+        "value": "请联系ar@bnu.edu.cn"
+      },
+      {
+        "key": "about_expire",
+        "value": "到期时间：{0}\n序列号前五位：{1}\n当前版本号：{2}"
+      },
+      {
+        "key": "about_activate",
+        "value": "激活界面"
+      },
+      {
+        "key": "find_when_rainbow",
+        "value": "一天中的什么时候可以看到彩虹？"
+      },
+      {
+        "key": "equinox_local_time",
+        "value": "春分日/秋分日\n地方时"
+      },
+      {
+        "key": "city_label",
+        "value": "城   市"
+      },
+      {
+        "key": "dialog_retry",
+        "value": "重来"
+      },
+      {
+        "key": "dialog_end",
+        "value": "结束"
+      },
+      {
+        "key": "boss_win",
+        "value": "恭喜你战胜了BOSS！！\n"
+      },
+      {
+        "key": "change_outfit",
+        "value": "换装"
+      },
+      {
+        "key": "hint_outfit",
+        "value": "点击下方“换装“和”关灯“按钮，观察女孩白色裙子和黑色裙子时，裙子的颜色变化，你有什么发现？"
+      },
+      {
+        "key": "ai_response_instruction",
+        "value": "请使用简体中文回答。"
+      },
+      {
+        "key": "q4_balloon",
+        "value": "用不同颜色的光照射气球，气球的爆破情况有什么不同？"
+      },
+      {
+        "key": "hint_balloon",
+        "value": "先猜一猜，再动手验证！\n\n① 移动平板，让中心红点对准气球。\n② 选红光、绿光或蓝光，点击“射击”。\n每次照射1秒，请保持瞄准；可重复射击。\n\n比较一：选同一种光，依次照射不同颜色的气球。\n比较二：选同一种气球，分别用红、绿、蓝光照射。\n每次换条件前点左侧“刷新”，从相同状态开始。\n\n观察并记录：气球是否爆破？需要照射几次？\n想一想：黑色、白色和彩色气球有什么不同？\n\n本实验采用等功率、等时长的简化模拟。"
+      },
+      {
+        "key": "crr_scan_hint",
+        "value": "请扫描平面"
+      },
+      {
+        "key": "crr_scan_hint_full",
+        "value": "请缓慢移动设备扫描平面，点击平面放置实验装置"
+      },
+      {
+        "key": "crr_android_only",
+        "value": "请在支持 Huawei AR Engine 的 Android 设备上运行"
+      },
+      {
+        "key": "crr_ar_unsupported",
+        "value": "此设备不支持 Huawei AR Engine"
+      },
+      {
+        "key": "crr_ar_install",
+        "value": "请安装 Huawei AR Engine 后返回实验"
+      },
+      {
+        "key": "crr_camera_permission",
+        "value": "请启用相机权限后重载实验"
+      },
+      {
+        "key": "crr_ar_failed",
+        "value": "AR 初始化或跟踪失败，请检查 AR 服务和相机权限后重载实验"
+      },
+      {
+        "key": "crr_scene_h2o2",
+        "value": "双氧水分解"
+      },
+      {
+        "key": "crr_scene_rate",
+        "value": "反应速率"
+      },
+      {
+        "key": "crr_temp_up",
+        "value": "升温"
+      },
+      {
+        "key": "crr_temp_down",
+        "value": "降温"
+      },
+      {
+        "key": "crr_conc_up",
+        "value": "提高浓度"
+      },
+      {
+        "key": "crr_conc_down",
+        "value": "降低浓度"
+      },
+      {
+        "key": "crr_concentrate",
+        "value": "浓缩"
+      },
+      {
+        "key": "crr_dilute",
+        "value": "稀释"
+      },
+      {
+        "key": "crr_catalyst",
+        "value": "催化剂"
+      },
+      {
+        "key": "crr_none",
+        "value": "无"
+      },
+      {
+        "key": "crr_added",
+        "value": "已加入"
+      },
+      {
+        "key": "crr_no_catalyst",
+        "value": "无催化剂"
+      },
+      {
+        "key": "crr_h2o2_ctrl_label",
+        "value": "对照组\n25% / 25℃ / 无催化剂"
+      },
+      {
+        "key": "crr_h2o2_exp_label_default",
+        "value": "实验组\n25% / 25℃ / 无催化剂"
+      },
+      {
+        "key": "crr_h2o2_exp_label",
+        "value": "实验组\n{0}% / {1}℃ / {2}"
+      },
+      {
+        "key": "crr_h2o2_status",
+        "value": "温度  {0}℃\n浓度  {1}%\n催化剂  {2}\n气泡  {3} / 秒"
+      },
+      {
+        "key": "crr_rate_status",
+        "value": "相对温度  {0}\n氢 / 氧  {1} / {2}\n催化剂  {3}\n有效碰撞  {4} / {5}"
+      }
+    ]
+  },
+  "zt": {
+    "entries": [
+      {
+        "key": "start_light_color",
+        "value": "光與顏色"
+      },
+      {
+        "key": "start_primary_colors",
+        "value": "光的三原色"
+      },
+      {
+        "key": "start_rainbow_around",
+        "value": "彩虹在身邊"
+      },
+      {
+        "key": "start_light_art",
+        "value": "光影藝術"
+      },
+      {
+        "key": "find_rainbow",
+        "value": "發現彩虹"
+      },
+      {
+        "key": "explore_rainbow",
+        "value": "探索彩虹"
+      },
+      {
+        "key": "btn_cloud",
+        "value": "烏雲"
+      },
+      {
+        "key": "btn_rain",
+        "value": "下雨"
+      },
+      {
+        "key": "btn_see_rainbow",
+        "value": "去看彩虹"
+      },
+      {
+        "key": "btn_again",
+        "value": "再來一次"
+      },
+      {
+        "key": "color_red",
+        "value": "紅色"
+      },
+      {
+        "key": "color_green",
+        "value": "綠色"
+      },
+      {
+        "key": "color_blue",
+        "value": "藍色"
+      },
+      {
+        "key": "color_yellow",
+        "value": "黃色"
+      },
+      {
+        "key": "color_cyan",
+        "value": "青色"
+      },
+      {
+        "key": "color_magenta",
+        "value": "紫色（品紅）"
+      },
+      {
+        "key": "lamp_white",
+        "value": "白燈"
+      },
+      {
+        "key": "lamp_white_nl",
+        "value": "白燈\n"
+      },
+      {
+        "key": "lamp_off",
+        "value": "關燈"
+      },
+      {
+        "key": "lamp_red",
+        "value": "紅燈"
+      },
+      {
+        "key": "lamp_green",
+        "value": "綠燈"
+      },
+      {
+        "key": "lamp_blue",
+        "value": "藍燈"
+      },
+      {
+        "key": "practice_title",
+        "value": "小練習"
+      },
+      {
+        "key": "question_1",
+        "value": "題目1"
+      },
+      {
+        "key": "question_2",
+        "value": "題目2"
+      },
+      {
+        "key": "question_3",
+        "value": "題目3"
+      },
+      {
+        "key": "learning_tips",
+        "value": "學習提示"
+      },
+      {
+        "key": "hint_mix_lights",
+        "value": "點擊紅綠藍三個按鈕以及「+」「-」控制光的強弱，用手拖動三個色光，觀察不同光混合後的結果，你有什麼發現？"
+      },
+      {
+        "key": "hint_drag_lights",
+        "value": "點擊紅綠藍按鈕，用手拖動色光\n試試看"
+      },
+      {
+        "key": "btn_submit",
+        "value": "提交"
+      },
+      {
+        "key": "btn_back_explore",
+        "value": "返回探索"
+      },
+      {
+        "key": "answer_correct",
+        "value": "恭喜你！回答正確！"
+      },
+      {
+        "key": "answer_wrong",
+        "value": "回答錯誤..觀看學習提示再試試~"
+      },
+      {
+        "key": "try_again",
+        "value": "再試一次！"
+      },
+      {
+        "key": "q1_dress",
+        "value": "1.哪兩個光組合可以讓女孩穿上黃色裙子？"
+      },
+      {
+        "key": "q2_dress",
+        "value": "2.哪兩個光組合可以讓女孩穿上紫色（品紅）裙子？"
+      },
+      {
+        "key": "q3_dress",
+        "value": "3.哪兩個光組合可以讓女孩穿上青色裙子？"
+      },
+      {
+        "key": "rainbow_secret",
+        "value": "彩虹的秘密"
+      },
+      {
+        "key": "developers",
+        "value": "開發者：楊陽、劉恩睿"
+      },
+      {
+        "key": "copyright_bnu",
+        "value": "北京師範大學VR/AR+教育實驗室版權所有\r\nCopyright©2016-2018 VR/AR+Education Lab All Right Reserved\r\nhttp://ar.bnu.edu.cn\r\nE-Mail:ar@bnu.edu.cn"
+      },
+      {
+        "key": "sample_watermark",
+        "value": "VR/AR+教育實驗室樣品"
+      },
+      {
+        "key": "scan_place_hint",
+        "value": "請緩慢掃描地面，出現網格後點擊放置"
+      },
+      {
+        "key": "screenshot_fail",
+        "value": "截圖失敗"
+      },
+      {
+        "key": "screenshot_saved",
+        "value": "已儲存"
+      },
+      {
+        "key": "screenshot_saved_album",
+        "value": "已儲存到相簿"
+      },
+      {
+        "key": "screenshot_saved_no_album",
+        "value": "已儲存，相簿未寫入"
+      },
+      {
+        "key": "screenshot_saved_path",
+        "value": "已儲存: {0}"
+      },
+      {
+        "key": "anti_status",
+        "value": "當前狀態是否啟用"
+      },
+      {
+        "key": "anti_enter_serial",
+        "value": "請輸入您的序號："
+      },
+      {
+        "key": "anti_notice",
+        "value": "注意"
+      },
+      {
+        "key": "anti_deadline",
+        "value": "截止時間"
+      },
+      {
+        "key": "anti_back_scene",
+        "value": "返回場景"
+      },
+      {
+        "key": "anti_page",
+        "value": "啟用頁面"
+      },
+      {
+        "key": "anti_verify",
+        "value": "驗證"
+      },
+      {
+        "key": "anti_start",
+        "value": "開始使用"
+      },
+      {
+        "key": "anti_title",
+        "value": "AR 防 偽 系 統"
+      },
+      {
+        "key": "anti_cancel",
+        "value": "取消"
+      },
+      {
+        "key": "anti_serial_error",
+        "value": "序號錯誤"
+      },
+      {
+        "key": "anti_input_serial",
+        "value": "請輸入序號"
+      },
+      {
+        "key": "anti_not_activated",
+        "value": "當前啟用狀態：未啟用"
+      },
+      {
+        "key": "anti_activated",
+        "value": "已啟用"
+      },
+      {
+        "key": "anti_status_line",
+        "value": "當前啟用狀態：{0}\n啟用時間：{1}\n到期時間：{2}"
+      },
+      {
+        "key": "anti_need_network",
+        "value": "請連接網路"
+      },
+      {
+        "key": "anti_time_expired",
+        "value": "當前時間：{0}不在有效期內，已過期"
+      },
+      {
+        "key": "anti_time_valid",
+        "value": "當前時間：{0}在有效期內，可以使用"
+      },
+      {
+        "key": "anti_serial_missing",
+        "value": "序號不存在"
+      },
+      {
+        "key": "anti_serial_expired",
+        "value": "序號已過期"
+      },
+      {
+        "key": "anti_serial_full",
+        "value": "序號啟用次數已滿"
+      },
+      {
+        "key": "anti_remind_soon",
+        "value": "提醒您軟體使用碼({0}*)即將到期，到期時間:\n"
+      },
+      {
+        "key": "anti_remind_expired",
+        "value": "提醒您軟體使用碼({0}*)已經到期，到期時間:\n"
+      },
+      {
+        "key": "contact_email",
+        "value": "請聯繫 ar@bnu.edu.cn"
+      },
+      {
+        "key": "about_expire",
+        "value": "到期時間：{0}\n序號前五位：{1}\n當前版本號：{2}"
+      },
+      {
+        "key": "about_activate",
+        "value": "啟用介面"
+      },
+      {
+        "key": "find_when_rainbow",
+        "value": "一天中的什麼時候可以看到彩虹？"
+      },
+      {
+        "key": "equinox_local_time",
+        "value": "春分日/秋分日\n地方時"
+      },
+      {
+        "key": "city_label",
+        "value": "城   市"
+      },
+      {
+        "key": "dialog_retry",
+        "value": "重來"
+      },
+      {
+        "key": "dialog_end",
+        "value": "結束"
+      },
+      {
+        "key": "boss_win",
+        "value": "恭喜你戰勝了BOSS！！\n"
+      },
+      {
+        "key": "change_outfit",
+        "value": "換裝"
+      },
+      {
+        "key": "hint_outfit",
+        "value": "點擊下方「換裝」和「關燈」按鈕，觀察女孩白色裙子和黑色裙子時，裙子的顏色變化，你有什麼發現？"
+      },
+      {
+        "key": "ai_response_instruction",
+        "value": "請使用繁體中文回答。"
+      },
+      {
+        "key": "q4_balloon",
+        "value": "用不同顏色的光照射氣球，氣球的爆破情況有什麼不同？"
+      },
+      {
+        "key": "hint_balloon",
+        "value": "先猜一猜，再動手驗證！\n\n① 移動平板，讓中心紅點對準氣球。\n② 選紅光、綠光或藍光，點擊「射擊」。\n每次照射1秒，請保持瞄準；可重複射擊。\n\n比較一：選同一種光，依次照射不同顏色的氣球。\n比較二：選同一種氣球，分別用紅、綠、藍光照射。\n每次換條件前點左側「刷新」，從相同狀態開始。\n\n觀察並記錄：氣球是否爆破？需要照射幾次？\n想一想：黑色、白色和彩色氣球有什麼不同？\n\n本實驗採用等功率、等時長的簡化模擬。"
+      },
+      {
+        "key": "crr_scan_hint",
+        "value": "請掃描平面"
+      },
+      {
+        "key": "crr_scan_hint_full",
+        "value": "請緩慢移動裝置掃描平面，點擊平面放置實驗裝置"
+      },
+      {
+        "key": "crr_android_only",
+        "value": "請在支援 Huawei AR Engine 的 Android 裝置上執行"
+      },
+      {
+        "key": "crr_ar_unsupported",
+        "value": "此裝置不支援 Huawei AR Engine"
+      },
+      {
+        "key": "crr_ar_install",
+        "value": "請安裝 Huawei AR Engine 後返回實驗"
+      },
+      {
+        "key": "crr_camera_permission",
+        "value": "請啟用相機權限後重新載入實驗"
+      },
+      {
+        "key": "crr_ar_failed",
+        "value": "AR 初始化或追蹤失敗，請檢查 AR 服務與相機權限後重新載入實驗"
+      },
+      {
+        "key": "crr_scene_h2o2",
+        "value": "雙氧水分解"
+      },
+      {
+        "key": "crr_scene_rate",
+        "value": "反應速率"
+      },
+      {
+        "key": "crr_temp_up",
+        "value": "升溫"
+      },
+      {
+        "key": "crr_temp_down",
+        "value": "降溫"
+      },
+      {
+        "key": "crr_conc_up",
+        "value": "提高濃度"
+      },
+      {
+        "key": "crr_conc_down",
+        "value": "降低濃度"
+      },
+      {
+        "key": "crr_concentrate",
+        "value": "濃縮"
+      },
+      {
+        "key": "crr_dilute",
+        "value": "稀釋"
+      },
+      {
+        "key": "crr_catalyst",
+        "value": "催化劑"
+      },
+      {
+        "key": "crr_none",
+        "value": "無"
+      },
+      {
+        "key": "crr_added",
+        "value": "已加入"
+      },
+      {
+        "key": "crr_no_catalyst",
+        "value": "無催化劑"
+      },
+      {
+        "key": "crr_h2o2_ctrl_label",
+        "value": "對照組\n25% / 25℃ / 無催化劑"
+      },
+      {
+        "key": "crr_h2o2_exp_label_default",
+        "value": "實驗組\n25% / 25℃ / 無催化劑"
+      },
+      {
+        "key": "crr_h2o2_exp_label",
+        "value": "實驗組\n{0}% / {1}℃ / {2}"
+      },
+      {
+        "key": "crr_h2o2_status",
+        "value": "溫度  {0}℃\n濃度  {1}%\n催化劑  {2}\n氣泡  {3} / 秒"
+      },
+      {
+        "key": "crr_rate_status",
+        "value": "相對溫度  {0}\n氫 / 氧  {1} / {2}\n催化劑  {3}\n有效碰撞  {4} / {5}"
+      }
+    ]
+  }
+}

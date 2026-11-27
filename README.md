@@ -1,1 +1,75 @@
-# A-Sentence-An-AR-Application
+# A Sentence, An AR Application
+
+> **一句话生成一个华为 AR Engine 教学应用** —— 面向 Unity `2018.4.x` + **Huawei AR Engine** 的标准化 AR 教学应用模板仓库，内置纯白极简 UI 插件、国际版三语多语言框架、跨场景平面/锚点持久化、小尺寸 AR 双层接地阴影体系、可选 AI 语音角色插件，以及可直接喂给 AI 编程助手的通用开发工作流文档。
+
+---
+
+## 核心特性
+
+1. **纯白极简纯图标 UI 插件（`Assets/LabPlugins/UI`）**
+   - 保留上方导航栏「隐藏、重载、退出、截图」4 个原生按钮的大小、位置与功能。
+   - 左上角场景切换采用**无框纯白极简纯图标**（不带 Unity 默认方框/文字），编辑态与运行态一致。
+2. **开箱即用的国际版三语架构（`Assets/LabPlugins/Shared` + `Assets/StreamingAssets/Languages.json`）**
+   - 内置 `LanguageManager`（`BeforeSceneLoad` 自动引导），自动跟随系统语言在 **简体中文（`zh`）/ 繁体中文（`zt`）/ 英文（`en`）** 间切换。
+   - 统一初始扫描提示文案：**「请扫描平面」**（`請掃描平面` / `Scan a flat surface`）。
+3. **总父物体统一缩放旋转 & 跨场景保留 AR 平面**（`Assets/Experiments/Common`）
+   - `ModelManipulator` 挂载在总父物体 `AR Experiment Placement` 上，实验模型与可选 AI 角色作为子节点随 AR 锚点同步落位、同步旋转与双指缩放。
+   - 场景切换时自动保留 `ARSession`、已扫描平面与已放置锚点，切换场景无需重新扫描；点击顶部重载按钮可完整重置会话。
+4. **小尺寸 AR 模型高质量阴影 + 双层接地阴影 Shader**
+   - `ARShadowCatcher.shader`：公共根节点单一透明接影平面，捕获主方向光实时软阴影（零自投影、零双重叠影、未放置前无阴影）。
+   - `ARBaseContactShadow.shader`：圆角矩形 SDF 底座周边柔和接触阴影，贴合实验台/容器底座四周，消除 AR 漂浮感。
+5. **可选 AI 插件（`Assets/LabPlugins/AI`）**
+   - 含虚拟角色（师小E）、大模型问答、语音识别/合成与 OVRLipSync 口型同步（已修复 Unity 2018.4 豆包 TTS 流式回调重复播前 3 字的问题）。
+   - **默认作为可选项**：每次新建 AR 项目前，AI 助手应先向用户确认是否需要启用 AI 插件。
+
+---
+
+## 仓库目录结构
+
+```text
+A-Sentence-An-AR-Application/
+├── README.md
+├── .gitignore
+├── Docs/
+│   └── AREngine_Project_Workflow.md       # 【核心】AR 项目通用开发工作流规范（供人/AI 直接执行）
+└── Assets/
+    ├── HuaweiARUnitySDK/                  # 华为 AR Engine Unity SDK
+    ├── Examples/Common/                   # 平面可视化器与 WorldAR 基础配置
+    ├── LabPlugins/
+    │   ├── UI/                            # 纯白极简 UI 模板与原生导航栏图标
+    │   ├── Shared/                        # 多语言 LanguageManager / Localized / SceneSwitcherUI
+    │   └── AI/                            # 【可选】AI 问答、语音与角色插件
+    ├── Experiments/Common/
+    │   ├── Scripts/                       # ARExperimentPlacementController / ModelManipulator / ExperimentSceneSwitcher / BillboardLabel
+    │   └── Shaders/                       # ARShadowCatcher.shader / ARBaseContactShadow.shader
+    ├── Resources/
+    │   ├── ARShadowCatcher.mat            # 实时方向光透明接影材质
+    │   └── ARBaseContactShadow.mat        # 圆角矩形 SDF 底座接触阴影材质
+    └── StreamingAssets/
+        └── Languages.json                 # 三语多语言词库模板（zh / zt / en）
+```
+
+---
+
+## 快速开始
+
+### 1. 克隆本模板仓库
+```bash
+git clone https://github.com/dropdie45/A-Sentence-An-AR-Application.git
+```
+
+### 2. 导入到 Unity 工程
+- 推荐 Unity 版本：**Unity `2018.4.28f1`**（Android 平台，支持 Huawei AR Engine）。
+- 将仓库中的 `Assets/` 下对应目录直接复制到你的 Unity 项目 `Assets/` 中（若不需要 AI 助手，可跳过 `Assets/LabPlugins/AI/`）。
+- 参考 `Docs/AREngine_Project_Workflow.md` 配置 `ProjectSettings/QualitySettings.asset` 的小尺寸 AR 软阴影参数。
+
+### 3. 一句话驱动 AI 开发新 AR 应用
+在你的 AI 编程工具中打开目标工程后，直接让 AI 阅读 [Docs/AREngine_Project_Workflow.md](Docs/AREngine_Project_Workflow.md) 并说出你的需求，例如：
+
+> 请阅读 `Docs/AREngine_Project_Workflow.md`，帮我做一个包含「场景1：XXX」「场景2：XXX」的华为 AR Engine 教学应用，不启用 / 启用 AI 插件。
+
+---
+
+## 详细规范文档
+完整的设计规范、层级约束、Shader 避坑与上线验收清单请查阅：
+- [Docs/AREngine_Project_Workflow.md](Docs/AREngine_Project_Workflow.md)

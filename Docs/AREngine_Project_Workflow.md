@@ -1,0 +1,180 @@
+# 华为 AR Engine 教学应用通用开发工作流程（标准规范）
+
+> 本文档适用于本 GitHub 仓库下所有基于 **Unity 2018.4.x + Huawei AR Engine + 极简纯白 UI 插件 +（可选）AI 插件** 的 AR 教学实验项目，可直接作为开发者与 AI 编程助手的执行总纲。
+
+---
+
+## 0. 开工前必问确认清单（严禁跳过）
+
+在新建或迁移任何 AR 项目前，必须先向用户确认以下信息：
+
+1. **实验场景规划**：本应用包含几个实验场景？各自的名称、核心交互按钮与物理/化学逻辑是什么？
+2. **是否接入 AI 插件（可选项）**：
+   - ⚠️ **AI 插件不是默认必装项，开工前必须明确询问用户是否需要接入**（包含虚拟角色如师小E、大模型问答、语音识别/合成与口型同步）。
+   - 若用户确认启用，再进一步确认：角色默认摆放位置、默认语音音色（如中学「阳光青年」或小学「天才童声」）。
+3. **是否接入防盗版/激活插件**：是否需要 `Anti-piracy` 场景与 `DrawAboutLogo` 激活入口。
+4. **打包方式**：是否由 AI 自动构建 Android APK，还是仅完成脚本/场景配置与编译校验、由用户手动打包。
+
+---
+
+## 1. 仓库标准目录与核心模块
+
+```text
+ProjectRoot/
+├── Docs/
+│   └── AREngine_Project_Workflow.md      # 本通用工作流规范
+├── Assets/
+│   ├── HuaweiARUnitySDK/                 # 华为 AR Engine SDK（严禁混入 Vuforia 残留）
+│   ├── Examples/Common/                  # TrackedPlaneVisualizer / WorldARConfig 等
+│   ├── LabPlugins/
+│   │   ├── UI/                           # 纯白极简 UI 插件（上方导航栏模板与原生图标）
+│   │   ├── Shared/                       # 多语言 LanguageManager / Localized / SceneSwitcherUI
+│   │   └── AI/                           # 【可选】AI 问答、语音与角色插件
+│   ├── Resources/
+│   │   ├── ARShadowCatcher.mat           # 实时方向光透明接影材质（Resources 确保打进包体）
+│   │   ├── ARBaseContactShadow.mat       # 圆角矩形 SDF 底座周边接触阴影材质
+│   │   └── SceneIcons/                   # 无框纯白极简场景切换图标（Sprite）
+│   ├── StreamingAssets/
+│   │   └── Languages.json                # 项目三语多语言词库（zh / zt / en）
+│   ├── Scenes/                           # 各实验主场景（按顺序注册进 EditorBuildSettings）
+│   └── Experiments/
+│       ├── Common/
+│       │   ├── Scripts/                  # ARExperimentPlacementController / ModelManipulator / ExperimentSceneSwitcher
+│       │   └── Shaders/                  # ARShadowCatcher.shader / ARBaseContactShadow.shader
+│       └── <ExperimentName>/             # 各实验独立的 Models / Materials / Prefabs / Scripts / Shaders
+└── <应用名>-<版本号>版本更新信息.txt
+```
+
+> **迁移红线**：从旧 Vuforia 工程迁移时，严禁导入任何 `Vuforia`、`RealSeerSDK`、`StreamingAssets/QCAR`、`StreamingAssets/Vuforia` 及旧版原生库。
+
+---
+
+## 2. 纯白极简纯图标 UI 规范
+
+所有实验场景均基于 `Assets/LabPlugins/UI/Scenes/UI.unity` 模板构建，统一遵循纯白极简纯图标视觉体系：
+
+### 2.1 上方导航栏（严禁破坏原位与原功能）
+以下 4 个原生按钮必须**完整保留原大小、原位置（RectTransform）、原图标与原功能绑定**：
+- **隐藏按钮** → `HideMenu.toggleMode()`（右侧操作区与左上角场景切换需加入 `controlButtons` 同步收起/展开）
+- **重载按钮** → `QuitGame.ReloadCurrentScene()`（触发完整重置 AR 会话与重新扫描）
+- **退出按钮** → `QuitGame.ExitGame()`
+- **截图按钮** → `CaptureScreenshotMgr.CaptureScreenshot()`
+
+### 2.2 左上角场景切换按钮（纯图标、无边框、无文字）
+- **禁止使用文字**，**禁止保留 Unity 默认按钮方框/胶囊底图**，视觉风格必须与顶部刷新、退出、截图按钮完全一致（纯白透明底 256×256 极简几何矢量图标，线宽、留白与原生图标统一）。
+- **直接绑定到场景按钮自身的 `Image`**：
+  - `Image.sprite` 直接指向对应无框纯白图标 Sprite；
+  - `Image.type = Image.Type.Simple`，`Image.preserveAspect = true`；
+  - 隐藏按钮下的 `Text (TMP)` / `Text` 子物体；
+  - **编辑模式与运行模式均直接显示图标**（不要仅在 Play Mode 下才替换），同时让 `SceneSwitcherUI` 的高亮色直接作用于图标本身。
+- 通过 `ExperimentSceneSwitcher` 绑定点击事件，实现多场景无缝切换。
+
+### 2.3 右侧操作区与 UI 保护
+- 按当前实验交互需要生成配套的纯白极简图标（256×256 透明底 PNG，导入为 `Sprite (2D and UI)`）。
+- 达到参数上下限时自动将对应按钮置灰不可点（`interactable = false`，半透明反馈），离开极限值后自动恢复。
+- **严禁覆盖用户已手动调整的场景 UI 布局**：后续迭代如仅改逻辑、材质、模型或 Prefab，不得重新执行场景生成器覆写 `.unity` 文件。
+
+---
+
+## 3. 国际版（多语言）规范
+
+仿照共享插件的多语言架构实现 **简体中文（`zh`）、繁体中文（`zt`）、英文（`en`）** 三语自动适配：
+
+1. **自动引导**：依赖 `Assets/LabPlugins/Shared/Runtime/LanguageManager.cs` 的 `[RuntimeInitializeOnLoadMethod(BeforeSceneLoad)]`，自动检测系统语言（含 Android 原生 Locale 检测）并在应用切回前台时动态响应语言切换。
+2. **初始扫描提示文案标准**：
+   - 简体中文（`zh`）：`请扫描平面`
+   - 繁体中文（`zt`）：`請掃描平面`
+   - 英文（`en`）：`Scan a flat surface`
+3. **词库维护**：将本项目所有静态文案（世界标签、提示语等）与动态模板（参数面板、状态栏、错误提示）按统一前缀（如 `exp_*`）写入 `Assets/StreamingAssets/Languages.json` 的 `zh`、`zt`、`en` 三个词表，保证三语 Key 100% 对齐。
+4. **动态脚本接入**：
+   - 所有运行时字符串禁止硬编码，统一通过 `Loc.Get(key, fallback)` 与 `Loc.Format(key, fallback, args...)` 读取；
+   - 控制脚本在 `Start()` / `OnEnable()` 中订阅 `LanguageManager.Instance.OnLanguageChanged`，在 `OnDestroy()` / `OnDisable()` 中取消订阅，确保语言异步加载完成或切换语言后，提示栏、状态栏与 3D 世界标签立即刷新。
+
+---
+
+## 4. 场景模型层级、预置架构与总父物体缩放旋转
+
+### 4.1 预置场景结构（禁止运行时 Instantiate 主实验装置）
+实验主装置必须直接预置在场景层级中，便于在 Scene 视图直观预览、对齐与微调：
+
+```text
+AR Experiment Placement          ← 【总父物体】挂载 ARExperimentPlacementController + ModelManipulator
+├── Experiment Anchor            ← 实验装置局部原点 (0, 0, 0)
+│   └── <ExperimentRoot>         ← 预置实验装置本体
+├── 模型                         ← 【可选】AI 角色（如师小E），相对位置直接在编辑器中摆放
+├── ARShadowCatcher              ← 运行时自动生成的唯一一块方向光接影平面
+└── (实验装置内部) ARBaseContactShadow ← 运行时自动生成的底座周边 SDF 接触阴影
+```
+
+### 4.2 统一缩放与旋转（解决真机不同步/错位）
+- **`ModelManipulator` 必须挂载在总父物体 `AR Experiment Placement` 上**，并记录单指累计偏航角 `UserYaw`，双指缩放修改总父物体 `localScale`（同时过滤 UI 触摸 `IsOverUi`）。
+- **AR 锚点跟踪必须作用在总父物体上**：
+  - 在 `AttachExperiment()` 与 `LateUpdate()` 中，将锚点位姿应用到总父物体自身并叠加用户旋转：
+    ```csharp
+    transform.SetPositionAndRotation(
+        pose.position,
+        pose.rotation * Quaternion.Euler(0f, manipulator.UserYaw, 0f)
+    );
+    ```
+  - **严禁**只移动/旋转子物体 `Experiment Anchor`，否则会导致角色停在原点且实验装置无法随单指旋转。
+- **未放置前统一隐藏**：真机 `Awake()` 时隐藏总父物体下所有子物体（实验装置 + 角色），待用户点击平面落位后一并显示并启用 `ModelManipulator`。
+- **平面可视化器必须生成在世界空间**：`Instantiate(planePrefab)` 不设父节点，避免扫描网格随模型旋转缩放。
+
+---
+
+## 5. 跨场景保留 AR 平面扫描结果与放置锚点
+
+切换实验场景时不能打断用户的空间扫描体验：
+
+1. **区分「场景切换」与「重载/退出」**：
+   - 在 `ExperimentSceneSwitcher.Load(sceneName)` 加载新场景前，先调用 `ARExperimentPlacementController.PrepareForSceneSwitch()` 标记持久化状态。
+   - `OnDestroy()` 检测到场景切换标记时：仅销毁当前场景的 `TrackedPlaneVisualizer`，**不调用 `ARSession.Stop()`、不 `Detach` 共享 `ARAnchor`**。
+   - 点击顶部**重载按钮**或 `OnApplicationQuit()` 时：完整 `Detach` 锚点并调用 `ARSession.Stop()`，清空共享状态以便重新扫描。
+2. **新场景无缝恢复**：
+   - 若 `sharedSessionCreated` 已为真，跳过 `ARSession.CreateSession()` 与 `Config()`，仅按需 `Resume()` 并刷新 `UpdateDisplayGeometry()`。
+   - **已放置状态（`sharedAnchor != null` 且未 `STOPPED`）**：新场景直接复用 `sharedAnchor` 位姿激活实验，无需重扫或再次点击。
+   - **已扫描未放置状态（`sharedAnchor == null`）**：首帧通过 `ARFrame.GetTrackables(planes, ARTrackableQueryFilter.ALL)` 同步所有未合并（`GetSubsumedBy() == null`）的水平向上平面并去重，后续帧继续监听 `NEW`，让上一场景扫出的平面立即可见并可点击放置。
+
+---
+
+## 6. 小尺寸 AR 模型高质量阴影与双层接地阴影体系
+
+桌面 AR 模型通常仅 `0.3m ~ 0.5m` 宽，必须针对小尺度做专项阴影优化：
+
+### 6.1 画质与动态阴影距离优化（消除小模型锯齿）
+1. **`ProjectSettings/QualitySettings.asset`**（覆盖 Android 默认档及以上）：
+   - `shadows: 2`（Soft Shadows 软阴影）
+   - `shadowResolution: 3`（VeryHigh 高分辨率贴图）
+   - `shadowProjection: 0`（Close Fit 紧密视锥贴合）
+   - `shadowCascades: 2`，`shadowCascade2Split: 0.25`
+   - `shadowDistance: 3.5`，`shadowNearPlaneOffset: 0.5`，`antiAliasing: 2`
+2. **运行时主方向光与动态阴影距离调优**：
+   - 将场景主平行光调优为小尺度 AR 参数：`Soft`、`VeryHigh`、`shadowBias = 0.008f`、`shadowNormalBias = 0.12f`、`shadowNearPlane = 0.1f`、`shadowStrength = 0.72f`。
+   - 运行时每帧根据相机到模型包围盒的距离平滑收敛 `QualitySettings.shadowDistance`（`Mathf.Clamp(dist + radius * 2.2f, 1.8f, 6.0f)`），确保缩小放大均清晰光滑。
+
+### 6.2 双层 AR 接地阴影 Shader（消除漂浮感）
+1. **第一层：实时方向光透明接影（`Custom/ARShadowCatcher`）**
+   - 仅在总父物体 `AR Experiment Placement` 下生成**唯一一块**覆盖实验装置与可选角色联合包围盒的透明接影平面（**严禁生成两块重叠平面导致双重叠影**）。
+   - 通过 `LightEvent.AfterShadowMap` `CommandBuffer` 捕获方向光阴影贴图 `_ARShadowMap`，在透明 `ForwardBase` Pass 中采样实时方向光投影；**严禁**给接影平面开启 `ShadowCastingMode.On` 或添加 `SHADOWCASTER` Pass（否则会自投影出大片黑块）。
+   - 未放置前不创建、不显示任何阴影。
+2. **第二层：圆角矩形 SDF 底座周边接触阴影（`Custom/ARBaseContactShadow`）**
+   - 在保留实时方向光投影的基础上，为实验台、反应容器等贴地主体底座生成独立接触阴影平面（`Queue = Transparent-12`，`ZWrite Off`，`ShadowCastingMode.Off`，`receiveShadows = false`）。
+   - 通过 2D 圆角矩形有向距离场（`sdRoundBox`）在底座四周形成一圈柔和向外衰减的贴地暗影，通过 `MaterialPropertyBlock` 自动适配不同底座的宽高比例，呈现真实的物理放置感。
+
+---
+
+## 7. 可选 AI 插件接入规范（仅用户确认启用时执行）
+
+1. **角色挂载**：将 AI 角色（如师小E）作为总父物体 `AR Experiment Placement` 的子节点摆放，自动共享 AR 放置、同步旋转缩放与统一方向光阴影。
+2. **Unity 2018.4 语音播放避坑**：豆包 TTS 合成音频在 Unity 2018.4 中严禁使用无 `pcmSetPositionCallback` 的 `AudioClip.Create(..., stream: true)` + `PlayScheduled`（易触发 FMOD 缓冲回绕，反复只播前几个字）；应完整收集 PCM16 采样后使用非流式 `AudioClip.Create(..., false)` + `SetData` + `AS.Play()` 播放，完整兼容 `OVRLipSyncContext` 口型同步。
+3. **多语言联动**：AI 对话提示词通过 `LanguageManager.Instance.ReplyLanguageInstruction` 随系统语言自动切换回复语种。
+
+---
+
+## 8. 常见视觉与交付验收清单
+
+- [ ] **UI 验收**：顶部 4 按钮像素级未改动；左上角场景切换为无框纯白纯图标（编辑态与运行态均显示）；右侧操作区图标风格统一、极限状态自动置灰、隐藏按钮联动正常。
+- [ ] **初始提示与多语言验收**：初始提示为「请扫描平面」；切换简/繁/英系统语言后，静态文案、状态栏、3D 标签、扫描提示与错误提示全部同步切换。
+- [ ] **AR 交互验收**：跨场景切换保留平面与锚点；顶部重载按钮可重置扫描；单指同步旋转、双指同步缩放总父物体下全部模型与角色。
+- [ ] **阴影与材质验收**：小尺寸模型无锯齿阴影；无接影平面自投影黑块；无双重叠影；底座四周有柔和贴地接触阴影；未放置前无残留阴影；分子/玻璃等材质避免过强金属发黑反光。
+- [ ] **编译与文档验收**：Editor 与 Android 双平台 C# 编译 **0 错误**；更新 `ProjectSettings.asset` 的 `bundleVersion`；按标准格式维护 `<应用名>-<版本号>版本更新信息.txt`。
