@@ -98,16 +98,17 @@ ProjectRoot/
 
 ## 4. 场景模型层级、预置架构与总父物体缩放旋转
 
-### 4.1 预置场景结构（禁止运行时 Instantiate 主实验装置）
-实验主装置必须直接预置在场景层级中，便于在 Scene 视图直观预览、对齐与微调：
+### 4.1 场景预置红线（所有核心 GameObject 必须直接放置在场景中，严禁 Play 状态下代码生成）
+- **硬性红线**：所有实验装置、器材模型、支架/底座、3D 世界标签、可选 AI 角色以及 UI 控件等核心 `GameObject`，**必须全部预先放置在 `.unity` 场景层级中**，通过 Inspector 引用直接绑定。
+- **严禁**在 Play Mode 运行时通过 `Instantiate(prefab)` 或 `new GameObject()` 动态生成并摆放场景主物体/UI 节点（仅粒子、动态分子实例等纯运行态临时特效除外），确保在 Unity 编辑器默认静态视图中即可**所见即所得**地预览、选中与微调位置、旋转和缩放。
 
 ```text
 AR Experiment Placement          ← 【总父物体】挂载 ARExperimentPlacementController + ModelManipulator
 ├── Experiment Anchor            ← 实验装置局部原点 (0, 0, 0)
-│   └── <ExperimentRoot>         ← 预置实验装置本体
-├── 模型                         ← 【可选】AI 角色（如师小E），相对位置直接在编辑器中摆放
-├── ARShadowCatcher              ← 运行时自动生成的唯一一块方向光接影平面
-└── (实验装置内部) ARBaseContactShadow ← 运行时自动生成的底座周边 SDF 接触阴影
+│   └── <ExperimentRoot>         ← 直接预置在场景中的实验装置本体（含全部器材与子物体）
+├── 模型                         ← 【可选】直接预置在场景中的 AI 角色（如师小E）
+├── ARShadowCatcher              ← 唯一一块方向光接影平面
+└── (实验装置内部) ARBaseContactShadow ← 底座周边 SDF 接触阴影
 ```
 
 ### 4.2 统一缩放与旋转（解决真机不同步/错位）
@@ -186,6 +187,7 @@ AR Experiment Placement          ← 【总父物体】挂载 ARExperimentPlacem
 
 ## 9. 常见视觉与交付验收清单
 
+- [ ] **场景预置验收**：所有实验装置、器材、角色与 UI `GameObject` 均已直接预置在场景层级中，编辑态所见即所得，无 Play 状态下代码动态生成并摆放核心物体的行为。
 - [ ] **UI 验收**：顶部 4 按钮像素级未改动；左上角场景切换为无框纯白纯图标（编辑态与运行态均显示）；右侧操作区图标风格统一、极限状态自动置灰、隐藏按钮联动正常。
 - [ ] **防盗版与 Login 验收**：原有防盗版与 `Login` 场景保持静态 2D UI 未改为实时渲染；挂载 `DrawAboutLogo` 后点击右下角 Logo 正常显示激活相关信息与入口。
 - [ ] **初始提示与多语言验收**：初始提示为「请扫描平面」；切换简/繁/英系统语言后，静态文案、状态栏、3D 标签、扫描提示与错误提示全部同步切换。

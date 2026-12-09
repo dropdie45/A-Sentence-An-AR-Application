@@ -12,7 +12,8 @@
 2. **开箱即用的国际版三语架构（`Assets/LabPlugins/Shared` + `Assets/StreamingAssets/Languages.json`）**
    - 内置 `LanguageManager`（`BeforeSceneLoad` 自动引导），自动跟随系统语言在 **简体中文（`zh`）/ 繁体中文（`zt`）/ 英文（`en`）** 间切换。
    - 统一初始扫描提示文案：**「请扫描平面」**（`請掃描平面` / `Scan a flat surface`）。
-3. **总父物体统一缩放旋转 & 跨场景保留 AR 平面**（`Assets/Experiments/Common`）
+3. **场景预置红线、总父物体统一缩放旋转 & 跨场景保留 AR 平面**（`Assets/Experiments/Common`）
+   - 所有实验模型、角色与 UI `GameObject` 必须直接预置在场景层级中（严禁在 Play 状态下由代码动态生成并摆放），保证编辑态所见即所得。
    - `ModelManipulator` 挂载在总父物体 `AR Experiment Placement` 上，实验模型与可选 AI 角色作为子节点随 AR 锚点同步落位、同步旋转与双指缩放。
    - 场景切换时自动保留 `ARSession`、已扫描平面与已放置锚点，切换场景无需重新扫描；点击顶部重载按钮可完整重置会话。
 4. **小尺寸 AR 模型高质量阴影 + 双层接地阴影 Shader**
