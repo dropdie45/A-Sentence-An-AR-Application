@@ -8,12 +8,16 @@
 
 在新建或迁移任何 AR 项目前，必须先向用户确认以下信息：
 
-1. **实验场景规划**：本应用包含几个实验场景？各自的名称、核心交互按钮与物理/化学逻辑是什么？
-2. **是否接入 AI 插件（可选项）**：
+1. **目标 Unity 版本与渲染管线**：
+   - 明确询问用户选择 **Unity 2018.4（Built-in 管线）** 还是 **Unity 2022（URP 管线）**：
+     - **Unity 2018.4（Built-in）**：直接使用仓库 `Assets/HuaweiARUnitySDK/`。
+     - **Unity 2022（URP）**：导入 `SDK/Unity2022_URP/Huawei_AR_Engine_unitySDK_v2.0.0_Unity2022.unitypackage`（`HuaweiARURPDefineHelper` 自动识别 URP 并添加 `HUAWEI_AR_URP` 宏），在 `UniversalRendererData` 中添加 **`HuaweiARBackgroundRendererFeature`**，在 `Player Settings → Android` 设为 **OpenGLES3 Only**（关闭 Auto Graphics API / Vulkan）、**IL2CPP + ARM64**，并在相机挂载 `BackGroundRenderer` 赋 `ARBackground.mat`。
+2. **实验场景规划**：本应用包含几个实验场景？各自的名称、核心交互按钮与物理/化学逻辑是什么？
+3. **是否接入 AI 插件（可选项）**：
    - ⚠️ **AI 插件不是默认必装项，开工前必须明确询问用户是否需要接入**（包含虚拟角色如师小E、大模型问答、语音识别/合成与口型同步）。
    - 若用户确认启用，再进一步确认：角色默认摆放位置、默认语音音色（如中学「阳光青年」或小学「天才童声」）。
-3. **是否接入防盗版/激活插件**：是否需要 `Anti-piracy` 场景与 `DrawAboutLogo` 激活入口。
-4. **打包方式**：是否由 AI 自动构建 Android APK，还是仅完成脚本/场景配置与编译校验、由用户手动打包。
+4. **是否接入防盗版/激活插件**：是否需要 `Anti-piracy` 场景与 `DrawAboutLogo` 激活入口。
+5. **打包方式**：是否由 AI 自动构建 Android APK，还是仅完成脚本/场景配置与编译校验、由用户手动打包。
 
 ---
 

@@ -1,6 +1,6 @@
 # A Sentence, An AR Application
 
-> **一句话生成一个华为 AR Engine 教学应用** —— 面向 Unity `2018.4.x` + **Huawei AR Engine** 的标准化 AR 教学应用模板仓库，内置纯白极简 UI 插件、国际版三语多语言框架、跨场景平面/锚点持久化、小尺寸 AR 双层接地阴影体系、可选 AI 语音角色插件，以及可直接喂给 AI 编程助手的通用开发工作流文档。
+> **一句话生成一个华为 AR Engine 教学应用** —— 面向 **Unity 2018.4.x（Built-in）** 与 **Unity 2022（URP）** + **Huawei AR Engine** 的标准化 AR 教学应用模板仓库，内置纯白极简 UI 插件、国际版三语多语言框架、跨场景平面/锚点持久化、小尺寸 AR 双层接地阴影体系、可选 AI 语音角色插件，以及可直接喂给 AI 编程助手的通用开发工作流文档。
 
 ---
 
@@ -32,8 +32,11 @@ A-Sentence-An-AR-Application/
 ├── .gitignore
 ├── Docs/
 │   └── AREngine_Project_Workflow.md       # 【核心】AR 项目通用开发工作流规范（供人/AI 直接执行）
+├── SDK/
+│   └── Unity2022_URP/
+│       └── Huawei_AR_Engine_unitySDK_v2.0.0_Unity2022.unitypackage  # Unity 2022 URP 适配补丁包
 └── Assets/
-    ├── HuaweiARUnitySDK/                  # 华为 AR Engine Unity SDK
+    ├── HuaweiARUnitySDK/                  # 华为 AR Engine Unity SDK（Unity 2018.4 Built-in 直接可用）
     ├── Examples/Common/                   # 平面可视化器与 WorldAR 基础配置
     ├── LabPlugins/
     │   ├── UI/                            # 纯白极简 UI 模板与原生导航栏图标
@@ -58,10 +61,17 @@ A-Sentence-An-AR-Application/
 git clone https://github.com/dropdie45/A-Sentence-An-AR-Application.git
 ```
 
-### 2. 导入到 Unity 工程
-- 推荐 Unity 版本：**Unity `2018.4.28f1`**（Android 平台，支持 Huawei AR Engine）。
-- 将仓库中的 `Assets/` 下对应目录直接复制到你的 Unity 项目 `Assets/` 中（若不需要 AI 助手，可跳过 `Assets/LabPlugins/AI/`）。
+### 2. 按 Unity 版本选择接入方式
+
+#### 方案 A：Unity `2018.4.28f1`（Built-in 管线）
+- 直接将仓库中的 `Assets/` 下对应目录复制到你的 Unity 项目 `Assets/` 中（若不需要 AI 助手，可跳过 `Assets/LabPlugins/AI/`）。
 - 参考 `Docs/AREngine_Project_Workflow.md` 配置 `ProjectSettings/QualitySettings.asset` 的小尺寸 AR 软阴影参数。
+
+#### 方案 B：Unity `2022`（URP 管线）
+1. 导入仓库内的 [SDK/Unity2022_URP/Huawei_AR_Engine_unitySDK_v2.0.0_Unity2022.unitypackage](SDK/Unity2022_URP/Huawei_AR_Engine_unitySDK_v2.0.0_Unity2022.unitypackage)（`HuaweiARURPDefineHelper` 会自动识别 URP 并添加 `HUAWEI_AR_URP` 宏）。
+2. 在项目的 `UniversalRendererData`（Renderer Asset）中点击 **Add Renderer Feature** → 添加 **`HuaweiARBackgroundRendererFeature`**。
+3. 在 `Player Settings → Android` 中设置 **OpenGLES3 Only**（关闭 Auto Graphics API / Vulkan）、**IL2CPP + ARM64**，相机挂载 `BackGroundRenderer` 并赋 `ARBackground.mat` 即可。
+4. 如需使用本仓库的 UI/Shared/AI 插件与多语言框架，同样按需复制 `Assets/LabPlugins/` 与 `Assets/StreamingAssets/Languages.json`。
 
 ### 3. 一句话驱动 AI 开发新 AR 应用
 在你的 AI 编程工具中打开目标工程后，直接让 AI 阅读 [Docs/AREngine_Project_Workflow.md](Docs/AREngine_Project_Workflow.md) 并说出你的需求，例如：
