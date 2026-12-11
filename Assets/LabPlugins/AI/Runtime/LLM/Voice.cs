@@ -12,7 +12,7 @@ public class Voice : MonoBehaviour
     public AudioSource AS;
     [Tooltip("SeedTTS 2.0 音色 ID，从豆包语音控制台音色库复制。")]
     public string VoiceType = "zh_male_qingcang_uranus_bigtts";
-    [Tooltip("豆包 V1 语音合成音色 ID。")]
+    [Tooltip("服务器只有 AppID/Token 时使用的豆包大模型音色，与参考代码的 V1 接口匹配。")]
     public string LegacyVoiceType = "zh_male_qingcang_mars_bigtts";
     [SerializeField] private string smallModelVoiceType = "BV061_streaming";
     [Range(0.5f, 2f)] public float SpeechSpeed = 1f;
@@ -32,8 +32,6 @@ public class Voice : MonoBehaviour
     private const int SampleRate = 24000;
     private const int RequestTimeoutSeconds = 60;
     private const int MaxBufferedSeconds = 120;
-    [Tooltip("保留字段以兼容旧场景序列化；当前使用完整非流式 AudioClip 播放以避免 Unity 2018.4 FMOD 流式回调卡顿重复。")]
-    [Range(0.1f, 1f)] public float StreamPrebufferSeconds = 0.25f;
     private int generation;
     public event Action AfterPlaying;
 
@@ -309,23 +307,19 @@ public class Voice : MonoBehaviour
         generatedClip = null;
     }
 
-    // 只保存尚未播放的采样，音频线程不调用 Unity API、不分配数组。
     private sealed class TtsPcmBuffer
     {
         private readonly object gate = new object();
         private readonly float[] samples;
-        private int read, write, count;
+        private int count;
         private int pendingByte = -1;
         private bool ended, cancelled, hasAudio;
         private string error;
-        private long totalSamples;
 
         public TtsPcmBuffer(int capacity) { samples = new float[capacity]; }
-        public int BufferedSamples { get { lock (gate) return count; } }
         public bool HasEnded { get { lock (gate) return ended; } }
         public bool HasAudio { get { lock (gate) return hasAudio; } }
         public string Error { get { lock (gate) return error; } }
-        public long TotalSamples { get { lock (gate) return totalSamples; } }
 
         public void AddPcm(byte[] bytes)
         {
@@ -338,13 +332,10 @@ public class Voice : MonoBehaviour
                 foreach (byte value in bytes)
                 {
                     if (pendingByte < 0) { pendingByte = value; continue; }
-                    samples[write] = (short)(pendingByte | (value << 8)) / 32768f;
-                    write = (write + 1) % samples.Length;
-                    count++;
+                    samples[count++] = (short)(pendingByte | (value << 8)) / 32768f;
                     hasAudio = true;
                     pendingByte = -1;
                 }
-                totalSamples += required;
             }
         }
 
@@ -366,8 +357,7 @@ public class Voice : MonoBehaviour
             {
                 if (cancelled || error != null || count <= 0) return new float[0];
                 float[] result = new float[count];
-                for (int i = 0; i < count; i++)
-                    result[i] = samples[(read + i) % samples.Length];
+                Array.Copy(samples, result, count);
                 return result;
             }
         }

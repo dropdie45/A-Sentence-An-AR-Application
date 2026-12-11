@@ -35,7 +35,13 @@ A-Sentence-An-AR-Application/
 ├── README.md
 ├── .gitignore
 ├── Docs/
-│   └── AREngine_Project_Workflow.md       # 【核心】AR 项目通用开发工作流规范（供人/AI 直接执行）
+│   ├── AREngine_Project_Workflow.md       # 【核心】AR 项目通用开发工作流规范（供人/AI 直接执行）
+│   └── LabPlugins/
+│       ├── 项目使用说明.md                 # AI 与 UI 插件配置、操作与验收手册
+│       └── 项目技术文档.md                 # AI 与 UI 插件源码链路、接口契约与排障指南
+├── Tools/
+│   └── LabPlugins/
+│       └── export.py                      # 插件 GUID 依赖完整性与发布包扫描脚本
 ├── SDK/
 │   └── Unity2022_URP/
 │       └── Huawei_AR_Engine_unitySDK_v2.0.0_Unity2022.unitypackage  # Unity 2022 URP 适配补丁包
@@ -47,7 +53,8 @@ A-Sentence-An-AR-Application/
     ├── LabPlugins/
     │   ├── UI/                            # 纯白极简 UI 模板与原生导航栏图标
     │   ├── Shared/                        # 多语言 LanguageManager / Localized / SceneSwitcherUI
-    │   └── AI/                            # 【可选】AI 问答、语音、角色插件及 AI 按钮图标（Art/AI UI/AIButton1.png）
+    │   ├── AI/                            # 【可选】AI 问答、语音、角色插件及 AI 按钮图标（Art/AI UI/AIButton1.png）
+    │   └── Editor/LabPluginExporter.cs    # Unity 批量导出 LabAI / LabUI unitypackage 入口
     ├── Experiments/Common/
     │   ├── Scripts/                       # ARExperimentPlacementController / ModelManipulator / ExperimentSceneSwitcher / BillboardLabel
     │   └── Shaders/                       # ARShadowCatcher.shader / ARBaseContactShadow.shader
@@ -88,5 +95,7 @@ git clone https://github.com/dropdie45/A-Sentence-An-AR-Application.git
 ---
 
 ## 详细规范文档
-完整的设计规范、层级约束、Shader 避坑与上线验收清单请查阅：
-- [Docs/AREngine_Project_Workflow.md](Docs/AREngine_Project_Workflow.md)
+完整的设计规范、层级约束、Shader 避坑与插件参考手册请查阅：
+- [Docs/AREngine_Project_Workflow.md](Docs/AREngine_Project_Workflow.md)（AR 通用开发工作流总纲）
+- [Docs/LabPlugins/项目使用说明.md](Docs/LabPlugins/项目使用说明.md)（AI & UI 插件使用与集成手册）
+- [Docs/LabPlugins/项目技术文档.md](Docs/LabPlugins/项目技术文档.md)（AI & UI 插件底层技术与接口文档）

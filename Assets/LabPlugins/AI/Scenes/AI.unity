@@ -3314,7 +3314,6 @@ MonoBehaviour:
   llm: {fileID: 248077067}
   resourceId: seed-tts-2.0
   synthesisUrl: https://openspeech.bytedance.com/api/v3/tts/unidirectional
-  StreamPrebufferSeconds: 0.25
 --- !u!82 &284420125
 AudioSource:
   m_ObjectHideFlags: 0
@@ -14918,7 +14917,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52cf9b4780c19d443bc8577c99369a3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  authToken: NXuYURQ6xnl86zpNgv5Z0eaR
+  authToken: 
   expireTime: 
 --- !u!114 &1153233052
 MonoBehaviour:
