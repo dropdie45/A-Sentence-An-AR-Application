@@ -57,12 +57,13 @@ ProjectRoot/
 
 所有实验场景均基于 `Assets/LabPlugins/UI/Scenes/UI.unity` 模板构建，统一遵循纯白极简纯图标视觉体系：
 
-### 2.1 上方导航栏（严禁破坏原位与原功能）
+### 2.1 上方导航栏与截图规范（严禁破坏原位与原功能）
 以下 4 个原生按钮必须**完整保留原大小、原位置（RectTransform）、原图标与原功能绑定**：
-- **隐藏按钮** → `HideMenu.toggleMode()`（右侧操作区与左上角场景切换需加入 `controlButtons` 同步收起/展开）
+- **隐藏按钮** → `HideMenu.toggleMode()`（右侧操作区与上方场景切换按钮需加入 `controlButtons` 同步收起/展开）
 - **重载按钮** → `QuitGame.ReloadCurrentScene()`（触发完整重置 AR 会话与重新扫描）
 - **退出按钮** → `QuitGame.ExitGame()`
-- **截图按钮** → `CaptureScreenshotMgr.CaptureScreenshot()`
+- **截图按钮** → 统一走 `CaptureScreenshotMgr.CaptureScreenshot()`（配合 `NativeGallerySaveCompat` 的 `ScreenshotCaptureScope` 自动隐藏 UI Canvas、防重入，并兼容 Android 10+ MediaStore 相册写入与 `persistentDataPath/Screenshots` 备份），禁止改回旧版 `SavePNG`
+- **隐藏 AR 调试信息**：正式场景默认隐藏左上角 AR Engine 自带跟踪/调试状态文字，保持画面极简干净。
 
 ### 2.2 上方操作栏的场景切换按钮（位于隐藏按钮右侧、纯图标、无边框、无文字）
 - **布局位置**：场景切换按钮统一放置在**上方操作栏、隐藏按钮的右侧**，并与隐藏按钮的 `HideMenu.controlButtons` 联动。
@@ -99,7 +100,7 @@ ProjectRoot/
    - 简体中文（`zh`）：`请扫描平面`
    - 繁体中文（`zt`）：`請掃描平面`
    - 英文（`en`）：`Scan a flat surface`
-3. **词库维护**：将本项目所有静态文案（世界标签、提示语等）与动态模板（参数面板、状态栏、错误提示）按统一前缀（如 `exp_*`）写入 `Assets/StreamingAssets/Languages.json` 的 `zh`、`zt`、`en` 三个词表，保证三语 Key 100% 对齐。
+3. **词库维护（双份同步）**：将本项目所有静态文案（世界标签、提示语等）与动态模板（参数面板、状态栏、错误提示）按统一前缀（如 `exp_*`）写入 `Assets/StreamingAssets/Languages.json` 的 `zh`、`zt`、`en` 三个词表，保证三语 Key 100% 对齐；若改动公共插件词条，须同时保持内置 `Assets/LabPlugins/Shared/Resources/Localization/Languages.json` 与 `Assets/StreamingAssets/Languages.json` 一致，且严禁将用户真实输入文本框误绑自动词条替换。
 4. **动态脚本接入**：
    - 所有运行时字符串禁止硬编码，统一通过 `Loc.Get(key, fallback)` 与 `Loc.Format(key, fallback, args...)` 读取；
    - 控制脚本在 `Start()` / `OnEnable()` 中订阅 `LanguageManager.Instance.OnLanguageChanged`，在 `OnDestroy()` / `OnDisable()` 中取消订阅，确保语言异步加载完成或切换语言后，提示栏、状态栏与 3D 世界标签立即刷新。
@@ -182,8 +183,15 @@ AR Experiment Placement          ← 【总父物体】挂载 ARExperimentPlacem
 
 1. **角色挂载与默认隐藏**：将 AI 角色（如师小E）作为总父物体 `AR Experiment Placement` 的子节点预置在场景中，自动共享 AR 放置、同步旋转缩放与统一方向光阴影；**默认保持隐藏，仅在用户点击 AI 按钮高亮后显示**。
 2. **AI 按钮联动与长按回 Login**：AI 按钮放置于上方操作栏**刷新按钮左侧**；未扫描平面放置物体前处于**不可点击置灰状态**，放置后解锁；保留**长按 AI 按钮 2 秒返回 `Login` 场景**功能。
-3. **Unity 2018.4 语音播放避坑**：豆包 TTS 合成音频在 Unity 2018.4 中严禁使用无 `pcmSetPositionCallback` 的 `AudioClip.Create(..., stream: true)` + `PlayScheduled`（易触发 FMOD 缓冲回绕，反复只播前几个字）；应完整收集 PCM16 采样后使用非流式 `AudioClip.Create(..., false)` + `SetData` + `AS.Play()` 播放，完整兼容 `OVRLipSyncContext` 口型同步。
-4. **多语言联动**：AI 对话提示词通过 `LanguageManager.Instance.ReplyLanguageInstruction` 随系统语言自动切换回复语种。
+3. **业务角色名与音色必改项**：
+   - **`SimplePromptManager.targetRoleName` 必须修改为当前实验名称**（严禁残留模板默认的 `"水压探秘"`，否则师小E人设会串台）。
+   - **音色按学段预设**：中学实验默认使用「阳光青年」，小学实验默认使用「天才童声」（`BV061_streaming`）；`VoiceType`（V3 SeedTTS 2.0）与 `LegacyVoiceType`（V1 AppID/Token）不可混用。
+4. **口型同步、音源与输入框绑定避坑**：
+   - `OVRLipSyncContext.audioLoopback` **必须为 `true`**（为 `false` 会在音频回调中清零输出导致无声）。
+   - `Voice` 运行时会经由 `LipSyncAudioBridge` 切换至角色上的实际 `AudioSource`，需核对 `VoiceAnimationSync` 等动画脚本引用的音源一致。
+   - `LLM.ShowMessageBack` 为 `TextMeshPro` / `TMP_Text`；`LLM.SendMessage1`、`UIManager.userInput`、`Recognize.resultText` **必须绑定到同一个 Unity UI `InputField`**，以确保语音识别回填与 `recording` 轮询同步正常（游客模式不启动 `recording` 轮询）。
+5. **Unity 2018.4 语音播放避坑**：豆包 TTS 合成音频在 Unity 2018.4 中严禁使用无 `pcmSetPositionCallback` 的 `AudioClip.Create(..., stream: true)` + `PlayScheduled`（易触发 FMOD 缓冲回绕，反复只播前几个字）；应完整收集 PCM16 采样后使用非流式 `AudioClip.Create(..., false)` + `SetData` + `AS.Play()` 播放，完整兼容 `OVRLipSyncContext` 口型同步。
+6. **多语言联动**：AI 对话提示词通过 `LanguageManager.Instance.ReplyLanguageInstruction` 随系统语言自动切换回复语种。
 
 ---
 
@@ -196,13 +204,30 @@ AR Experiment Placement          ← 【总父物体】挂载 ARExperimentPlacem
 
 ---
 
-## 9. 常见视觉与交付验收清单
+## 9. Build Settings、Android 打包与发布标准
+
+1. **Build Settings 场景注册标准顺序**：
+   - `Index 0`：`Assets/Anti-piracy.unity`（防盗版入口）
+   - `Index 1`：`Login.unity`（**仅启用 AI 插件时**；并核对 `LoginManagerNew` 登录后跳转的目标场景名与首个实验主场景一致）
+   - `Index 2+`：各实验主场景（按场景切换按钮顺序排列）
+2. **Android Player Settings 统一配置**：
+   - 屏幕方向统一锁定 **横屏（`LandscapeLeft`）**；
+   - 脚本后端：**IL2CPP + ARM64**（按需兼容 ARMv7）；
+   - 图形 API：**OpenGLES3 Only**（关闭 Auto Graphics API 与 Vulkan，确保 Huawei AR Engine 渲染正常）；
+   - `minSdkVersion ≥ 21`（Unity 2022 / Android 10+ 建议 24+）。
+3. **产品命名与版本更新记录格式**：
+   - 产品名称后缀规范：纯 AR 版常用 `(P)`，接入国际版 + AI 统一为 `(PIA)`（如 `化学反应速率(PIA)`、`电场线(PIA)`）。
+   - 版本更新日志命名统一为 `<应用名>（PIA版）-<版本号>版本更新信息.txt`，首行写应用名、次行写 `包名：<applicationIdentifier>`，各版本以 80 个 `-` 分隔，版本号按倒序采用 `<版本>[YYYYMMDD]` 格式逐条记录。
+
+---
+
+## 10. 常见视觉与交付验收清单
 
 - [ ] **场景预置验收**：所有实验装置、器材、角色与 UI `GameObject` 均已直接预置在场景层级中，编辑态所见即所得，无 Play 状态下代码动态生成并摆放核心物体的行为。
-- [ ] **UI 验收**：顶部 4 按钮像素级未改动；场景切换按钮位于上方操作栏隐藏按钮右侧、采用图像生成的精致无框纯白纯图标（编辑态与运行态均显示）；右侧操作区图标精致统一、极限状态自动置灰、隐藏按钮联动正常。
-- [ ] **可选 AI 按钮验收（若启用 AI 插件）**：AI 按钮位于刷新按钮左侧；未放置实验前不可点击，放置后可点；未点击时不显示师小E，点击后按钮高亮并显示师小E；长按 AI 按钮 2 秒可正常返回 `Login` 场景。
+- [ ] **UI 与截图验收**：顶部 4 按钮像素级未改动；场景切换按钮位于上方操作栏隐藏按钮右侧、采用图像生成的精致无框纯白纯图标（编辑态与运行态均显示）；右侧操作区图标精致统一、极限状态自动置灰、隐藏按钮联动正常；截图走 `CaptureScreenshotMgr` 且左上角无 AR 调试文字残留。
+- [ ] **可选 AI 插件验收（若启用）**：AI 按钮位于刷新按钮左侧；未放置实验前不可点击，放置后可点；未点击时不显示师小E，点击后按钮高亮并显示师小E；长按 AI 按钮 2 秒可返回 `Login`；`SimplePromptManager.targetRoleName` 已改为当前实验名；`OVRLipSyncContext.audioLoopback = true` 且输入框/音源引用一致。
 - [ ] **防盗版与 Login 验收**：原有防盗版与 `Login` 场景保持静态 2D UI 未改为实时渲染；挂载 `DrawAboutLogo` 后点击右下角 Logo 正常显示激活相关信息与入口。
-- [ ] **初始提示与多语言验收**：初始提示为「请扫描平面」；切换简/繁/英系统语言后，静态文案、状态栏、3D 标签、扫描提示与错误提示全部同步切换。
+- [ ] **初始提示与多语言验收**：初始提示为「请扫描平面」；切换简/繁/英系统语言后，静态文案、状态栏、3D 标签、扫描提示与错误提示全部同步切换，两份 `Languages.json` 公共词条一致。
 - [ ] **AR 交互验收**：跨场景切换保留平面与锚点；顶部重载按钮可重置扫描；单指同步旋转、双指同步缩放总父物体下全部模型与角色。
 - [ ] **阴影与材质验收**：小尺寸模型无锯齿阴影；无接影平面自投影黑块；无双重叠影；底座四周有柔和贴地接触阴影；未放置前无残留阴影；分子/玻璃等材质避免过强金属发黑反光。
-- [ ] **编译与文档验收**：Editor 与 Android 双平台 C# 编译 **0 错误**；更新 `ProjectSettings.asset` 的 `bundleVersion`；按标准格式维护 `<应用名>-<版本号>版本更新信息.txt`。
+- [ ] **打包、编译与文档验收**：Build Settings 顺序正确；Android 横屏 + IL2CPP + ARM64 + OpenGLES3 Only 配置无误；Editor 与 Android 双平台 C# 编译 **0 错误**；更新 `bundleVersion` 并按标准格式维护版本更新信息文档。
