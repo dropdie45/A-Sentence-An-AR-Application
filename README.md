@@ -40,16 +40,19 @@ A-Sentence-An-AR-Application/
 │   └── Unity2022_URP/
 │       └── Huawei_AR_Engine_unitySDK_v2.0.0_Unity2022.unitypackage  # Unity 2022 URP 适配补丁包
 └── Assets/
+    ├── Anti-piracy.unity                  # 防盗版/激活入口场景（保持静态 2D UI，不改为实时渲染）
+    ├── Script/AntipiracyScripts/          # 防盗版核心脚本
     ├── HuaweiARUnitySDK/                  # 华为 AR Engine Unity SDK（Unity 2018.4 Built-in 直接可用）
     ├── Examples/Common/                   # 平面可视化器与 WorldAR 基础配置
     ├── LabPlugins/
     │   ├── UI/                            # 纯白极简 UI 模板与原生导航栏图标
     │   ├── Shared/                        # 多语言 LanguageManager / Localized / SceneSwitcherUI
-    │   └── AI/                            # 【可选】AI 问答、语音与角色插件
+    │   └── AI/                            # 【可选】AI 问答、语音、角色插件及 AI 按钮图标（Art/AI UI/AIButton1.png）
     ├── Experiments/Common/
     │   ├── Scripts/                       # ARExperimentPlacementController / ModelManipulator / ExperimentSceneSwitcher / BillboardLabel
     │   └── Shaders/                       # ARShadowCatcher.shader / ARBaseContactShadow.shader
     ├── Resources/
+    │   ├── Textures/                      # DrawAboutLogo.cs 与防盗版 Logo / 关于界面图集
     │   ├── ARShadowCatcher.mat            # 实时方向光透明接影材质
     │   └── ARBaseContactShadow.mat        # 圆角矩形 SDF 底座接触阴影材质
     └── StreamingAssets/
